@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08161c">
+<meta name="description" content="Pulau Pasang: a first-person voxel tide garden. Mine pearl beds at low water, terrace the pools, and outlast the skull maidens of the flood.">
+<title>Pulau Pasang — Isle of the Skull Tide</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="game" aria-label="Pulau Pasang: a voxel island where the tide rises and falls; mine pearl beds, terrace the pools and outlast the flood"></canvas>
+
+<div id="hud" class="hidden">
+  <div class="hud-score">
+    <div class="eyebrow">Pearl score</div>
+    <div id="score">0</div>
+    <div id="combo" class="combo"></div>
+  </div>
+
+  <div class="hud-objective">
+    <div id="objective" class="objective" aria-live="polite">Crown the tide — 0 / 1500</div>
+    <div class="goal-track"><i id="goalbar"></i></div>
+    <div id="tides" class="tides">Tide 1 of 8</div>
+  </div>
+
+  <div class="hud-tide">
+    <div class="tide-name" id="tideLabel">Slack Low</div>
+    <div class="tide-gauge">
+      <i id="tideFill"></i>
+      <b id="tideMark"></b>
+      <span class="tide-high">high</span>
+      <span class="tide-low">low</span>
+    </div>
+    <div class="tide-clock" id="tideClock">0:00</div>
+  </div>
+
+  <div class="hud-vitals">
+    <div class="vital">
+      <span>Vigor</span>
+      <div class="vital-track"><i id="healthbar"></i></div>
+    </div>
+    <div class="vital breath">
+      <span>Breath</span>
+      <div class="vital-track"><i id="breathbar"></i></div>
+    </div>
+  </div>
+
+  <div class="hud-hotbar" id="hotbar"></div>
+
+  <div id="crosshair" class="crosshair"><i></i><i></i></div>
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+  <div id="hint" class="hint">Click to capture the mouse · WASD move · Space jump · LMB mine · RMB place · 1–6 blocks</div>
+  <div id="waterTint" class="water-tint"></div>
+</div>
+
+<div id="title" class="screen">
+  <div class="screen-inner">
+    <div class="eyebrow">a voxel tide garden</div>
+    <h1>Pulau <em>Pasang</em></h1>
+    <div class="subtitle">Isle of the Skull Tide</div>
+    <p class="blurb">
+      At low water the pearl beds bare themselves. At high water the <b>Srikandi Tengkorak</b>
+      walk in from the deep. Terrace the island, rim your pools with coral so the draining tide
+      pays richer pearls, and crown the tide before the eighth swell.
+    </p>
+    <div class="controls">
+      <div><kbd>W A S D</kbd><span>move</span></div>
+      <div><kbd>Mouse</kbd><span>look</span></div>
+      <div><kbd>Space</kbd><span>jump / swim</span></div>
+      <div><kbd>LMB</kbd><span>mine · strike</span></div>
+      <div><kbd>RMB</kbd><span>place block</span></div>
+      <div><kbd>1–6</kbd><span>choose block</span></div>
+      <div><kbd>Shift</kbd><span>sprint</span></div>
+      <div><kbd>Esc</kbd><span>release mouse</span></div>
+    </div>
+    <button id="startBtn" class="btn">Begin the tide</button>
+    <div class="best">Highest score <strong id="bestTitle">0</strong> &nbsp;·&nbsp; seed <span id="seedLabel">7</span></div>
+  </div>
+</div>
+
+<div id="resume" class="screen soft hidden">
+  <div class="screen-inner small">
+    <h2>The island waits</h2>
+    <p>Click anywhere to take hold of the tide chisel again.</p>
+  </div>
+</div>
+
+<div id="endScreen" class="screen hidden">
+  <div class="screen-inner">
+    <div class="eyebrow" id="endEyebrow">the eighth swell</div>
+    <h1 id="endTitle">The tide is crowned</h1>
+    <p class="blurb" id="endBlurb"></p>
+    <div class="stats">
+      <div><span>Final score</span><strong id="endScore">0</strong></div>
+      <div><span>Pearls taken</span><strong id="endPearls">0</strong></div>
+      <div><span>Maidens felled</span><strong id="endKills">0</strong></div>
+      <div><span>Tides survived</span><strong id="endTides">0</strong></div>
+    </div>
+    <button id="againBtn" class="btn">Ride the tide again</button>
+    <div class="best">Highest score <strong id="bestEnd">0</strong></div>
+  </div>
+</div>
+
+<noscript>
+  <div class="screen">
+    <div class="screen-inner small">
+      <h2>Pulau Pasang needs JavaScript</h2>
+      <p>The island, the tide and the Srikandi are drawn live in WebGL2. Turn JavaScript on and reload to play.</p>
+    </div>
+  </div>
+</noscript>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
